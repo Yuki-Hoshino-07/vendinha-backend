@@ -136,7 +136,7 @@ As validações de cadastro e edição retornam uma lista com todos os erros enc
 
 ```json
 [
-  { "errorMessage": "Informe o nome completo com até 150 caracteres.", "memberNames": ["NomeCompleto"] },
+  { "errorMessage": "Informe o nome completo.", "memberNames": ["NomeCompleto"] },
   { "errorMessage": "Informe um CPF válido.", "memberNames": ["Cpf"] }
 ]
 ```
