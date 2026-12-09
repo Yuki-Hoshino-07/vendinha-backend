@@ -1,4 +1,4 @@
-namespace Vendinha.WinForms.Models
+namespace Vendinha.Models
 {
     public class Divida
     {

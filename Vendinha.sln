@@ -7,6 +7,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Vendinha.Api", "Vendinha.Ap
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Vendinha.WinForms", "Vendinha.WinForms\Vendinha.WinForms.csproj", "{749FD4E9-D02F-4B7D-A27D-BF1482B1465D}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Vendinha", "Vendinha\Vendinha.csproj", "{E6763B19-81E4-4235-BB73-60BE50332773}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -41,6 +43,18 @@ Global
 		{749FD4E9-D02F-4B7D-A27D-BF1482B1465D}.Release|x64.Build.0 = Release|Any CPU
 		{749FD4E9-D02F-4B7D-A27D-BF1482B1465D}.Release|x86.ActiveCfg = Release|Any CPU
 		{749FD4E9-D02F-4B7D-A27D-BF1482B1465D}.Release|x86.Build.0 = Release|Any CPU
+		{E6763B19-81E4-4235-BB73-60BE50332773}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{E6763B19-81E4-4235-BB73-60BE50332773}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{E6763B19-81E4-4235-BB73-60BE50332773}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{E6763B19-81E4-4235-BB73-60BE50332773}.Debug|x64.Build.0 = Debug|Any CPU
+		{E6763B19-81E4-4235-BB73-60BE50332773}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{E6763B19-81E4-4235-BB73-60BE50332773}.Debug|x86.Build.0 = Debug|Any CPU
+		{E6763B19-81E4-4235-BB73-60BE50332773}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{E6763B19-81E4-4235-BB73-60BE50332773}.Release|Any CPU.Build.0 = Release|Any CPU
+		{E6763B19-81E4-4235-BB73-60BE50332773}.Release|x64.ActiveCfg = Release|Any CPU
+		{E6763B19-81E4-4235-BB73-60BE50332773}.Release|x64.Build.0 = Release|Any CPU
+		{E6763B19-81E4-4235-BB73-60BE50332773}.Release|x86.ActiveCfg = Release|Any CPU
+		{E6763B19-81E4-4235-BB73-60BE50332773}.Release|x86.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

@@ -46,7 +46,7 @@ Resposta de um cliente (idade ilustrativa para 15/11/2026):
   "id": 1,
   "nomeCompleto": "Ana Souza",
   "cpf": "12345678909",
-  "dataNascimento": "2000-05-10",
+  "dataNascimento": "2000-05-10T00:00:00",
   "idade": 26,
   "email": "ana@example.com",
   "totalDividas": 35.90
@@ -70,7 +70,7 @@ Resposta de um cliente (idade ilustrativa para 15/11/2026):
       "id": 1,
       "nomeCompleto": "Ana Souza",
       "cpf": "12345678909",
-      "dataNascimento": "2000-05-10",
+      "dataNascimento": "2000-05-10T00:00:00",
       "idade": 26,
       "email": "ana@example.com",
       "totalDividas": 35.90
@@ -128,20 +128,27 @@ O pagamento é integral. Repetir a chamada retorna a dívida paga sem alterar a 
 | 200 | Consulta, atualização ou pagamento concluído |
 | 201 | Cliente ou dívida criado; inclui cabeçalho `Location` |
 | 204 | Cliente excluído; sem corpo na resposta |
-| 400 | Dados inválidos, obrigatórios ausentes ou JSON incorreto |
-| 404 | Cliente inexistente ou dívida não encontrada para o cliente |
-| 409 | CPF duplicado ou cliente já possui dívida em aberto |
+| 400 | Página inválida ou corpo JSON que não pode ser interpretado |
+| 404 | Cliente ou dívida não encontrado em consulta, edição, exclusão ou pagamento |
+| 422 | Campos inválidos, CPF duplicado, dívida aberta ou cliente inexistente ao cadastrar dívida |
 
-Conflitos e recursos não encontrados retornam uma mensagem:
+As validações de cadastro e edição retornam uma lista com todos os erros encontrados:
 
 ```json
-{
-  "mensagem": "Este cliente já possui uma dívida em aberto."
-}
+[
+  { "errorMessage": "Informe o nome completo com até 150 caracteres.", "memberNames": ["NomeCompleto"] },
+  { "errorMessage": "Informe um CPF válido.", "memberNames": ["Cpf"] }
+]
 ```
 
-As validações de negócio também retornam 400 com um objeto `mensagem`, explicando o primeiro problema encontrado. Erros de leitura do JSON, tipos incompatíveis e datas com formato inválido usam a resposta padrão do ASP.NET Core, com `status`, `title` e `errors`. As rotas e os campos de sucesso permanecem os mesmos da primeira versão.
+Essa resposta substitui as mensagens isoladas da versão anterior. Nas janelas, a lista aparece em um único aviso. Nenhum cadastro é gravado enquanto houver erros.
+
+JSON malformado e tipos incompatíveis retornam 400 na leitura do corpo da requisição. Erros de formato que impedem a leitura do JSON são diferentes das validações de campos de um objeto já lido. Rotas e respostas de sucesso permanecem iguais.
 
 ## Exclusão
 
 `DELETE /api/clientes/1` remove o cliente **e todo o histórico de dívidas associado**, inclusive dívidas em aberto. Não há recuperação pela API. Essa decisão permite o CRUD completo; o enunciado não define restrição para exclusão de clientes com dívida.
+
+Os models são usados diretamente. No cadastro de cliente, ID e saldo são definidos pelo programa; na dívida, apenas o valor é aproveitado do corpo. Cliente da dívida, situação e datas são definidos pela operação.
+
+Todas as rotas ficam em ClientesController. O nascimento usa DateTime: aceita data ISO e é normalizado para meia-noite; a resposta inclui `T00:00:00`. Os dados existentes no SQLite continuam compatíveis.

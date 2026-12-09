@@ -1,4 +1,6 @@
-using System.Globalization;
+using Microsoft.Data.Sqlite;
+using Vendinha.Dados;
+using Vendinha.Negocio;
 
 namespace Vendinha.WinForms
 {
@@ -7,13 +9,18 @@ namespace Vendinha.WinForms
         [STAThread]
         private static void Main()
         {
-            CultureInfo.DefaultThreadCurrentCulture = new CultureInfo("pt-BR");
-            CultureInfo.DefaultThreadCurrentUICulture = new CultureInfo("pt-BR");
             ApplicationConfiguration.Initialize();
-            using (var api = new VendinhaApi())
+            try
             {
-                Application.Run(new ClientesForm(api));
+                var banco = new BancoDados();
+                banco.CriarTabelas();
+                Application.Run(new VendinhaForm(new VendinhaNegocio(banco)));
+            }
+            catch (SqliteException erro)
+            {
+                MessageBox.Show("Não foi possível acessar o banco. " + erro.Message, "Erro");
             }
         }
+
     }
 }

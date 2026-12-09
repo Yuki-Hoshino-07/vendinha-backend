@@ -1,69 +1,38 @@
 # Vendinha
 
-Cadastro de clientes e controle de compras fiadas em C#, com uma interface Windows Forms, API ASP.NET Core 8 e SQLite.
+Cadastro de clientes e compras fiadas em C#, Windows Forms, ASP.NET Core e SQLite.
 
-## Executar no Visual Studio
+## Executar
 
-É necessário ter o Visual Studio com as cargas de trabalho **Desenvolvimento para ASP.NET e Web** e **Desenvolvimento para desktop com .NET**, além do SDK e runtime do .NET 8.
+Abra `Vendinha.sln` no Visual Studio, defina `Vendinha.WinForms` como projeto de inicialização e pressione **F5**.
 
-1. Abra `Vendinha.sln`.
-2. Aguarde a restauração dos pacotes NuGet.
-3. Selecione `Vendinha.Api` como projeto de inicialização.
-4. Execute a API com **Ctrl+F5** e mantenha-a aberta.
-5. No Gerenciador de Soluções, clique com o botão direito em `Vendinha.WinForms` e escolha **Definir como Projeto de Inicialização**.
-6. Execute com **F5**. A janela de clientes será aberta.
+São necessários o SDK/runtime .NET 8 e as cargas **Desenvolvimento para desktop com .NET** e **Desenvolvimento para ASP.NET e Web**.
 
-A API precisa estar em execução em `http://localhost:5080` enquanto as janelas são usadas. Se abrir a janela antes da API, inicie a API e clique em **Buscar**. A primeira restauração dos pacotes precisa de internet.
+A janela não depende da API aberta. À esquerda ficam os clientes; selecionar uma linha mostra os dados e as dívidas à direita. **Novo / Limpar** prepara outro cadastro. Marque o calendário e escolha o nascimento. **Salvar** cadastra ou altera; os erros aparecem juntos. **Buscar**, **Anterior** e **Próxima** controlam a lista.
 
-O Swagger continua disponível em `http://localhost:5080/swagger` para testar a API diretamente.
+Com um cliente selecionado, informe o valor e clique em **Adicionar dívida**. Para pagar, selecione uma dívida aberta e use **Registrar pagamento**. O histórico é mantido. Excluir um cliente remove também suas dívidas.
 
-Também é possível executar pelo terminal, na pasta da solução:
+## Arquivos C#
 
-```sh
-dotnet run --project Vendinha.Api --launch-profile Vendinha.Api
-```
+| Arquivo | Função |
+| --- | --- |
+| `Vendinha/Models/Cliente.cs` | Cliente, atributos de validação e idade. |
+| `Vendinha/Models/Divida.cs` | Dados da dívida. |
+| `Vendinha/Dados/BancoDados.cs` | Conexões e operações SQL. |
+| `Vendinha/Negocio/VendinhaNegocio.cs` | Regras e validação conjunta. |
+| `Vendinha.Api/Controllers/ClientesController.cs` | Rotas de clientes e suas dívidas. |
+| `Vendinha.Api/Program.cs` | Inicialização da API. |
+| `Vendinha.WinForms/Program.cs` | Inicialização do aplicativo. |
+| `Vendinha.WinForms/VendinhaForm.Designer.cs` | Montagem dos controles. |
+| `Vendinha.WinForms/VendinhaForm.cs` | Eventos e operações da janela única. |
 
-Em outro terminal, abra as janelas:
 
-```sh
-dotnet run --project Vendinha.WinForms
-```
+O banco padrão continua em `Vendinha.Api/vendinha.db`.
 
-## Janelas
+Para usar somente a API, execute `Vendinha.Api` e abra `http://localhost:5080/swagger`.
 
-- **Clientes:** preencha os campos e clique em Salvar para cadastrar. Selecione uma linha para editar ou excluir. Novo / Limpar prepara outro cadastro. Buscar filtra pelo nome; Anterior e Próxima mudam a página.
-- **Dívidas:** selecione um cliente e clique em Ver dívidas. Informe o valor para adicionar uma dívida. Selecione uma dívida aberta e clique em Registrar pagamento. Ao fechar, o saldo do cliente é atualizado na lista.
-
-## Banco de dados
-
-O arquivo `vendinha.db` é criado automaticamente na pasta `Vendinha.Api` ao executar pelo perfil do projeto. Não é preciso instalar um servidor de banco.
-
-O script de criação está em [database/schema.sql](database/schema.sql) e é executado pela aplicação na inicialização. A conexão pode ser alterada em `Vendinha.Api/appsettings.json`.
-
-## Organização
-
-`Vendinha.WinForms` contém as janelas e `VendinhaApi.cs`, que faz as chamadas HTTP. Os arquivos `.Designer.cs` definem os controles e os arquivos dos formulários contêm os eventos dos botões.
-
-Em `Vendinha.Api`:
-
-- `Controllers`: rotas e respostas HTTP.
-- `Negocio`: validações e regras de clientes e dívidas.
-- `Dados`: conexões, comandos SQL parametrizados e transações.
-- `Models`: classes Cliente e Divida.
-- `Dtos`: dados de entrada e saída da API.
-
-## Regras principais
-
-O CPF deve ser válido e único. Cada cliente pode ter apenas uma dívida em aberto. Ao pagar, a dívida permanece no histórico e deixa de fazer parte do total devido.
-
-A listagem permite buscar parte do nome, traz dez clientes por página e ordena pelo maior valor em aberto. A idade é calculada pela data de nascimento. Excluir um cliente também exclui suas dívidas.
-
-## Documentação
-
-- [Rotas, exemplos e regras da API](docs/API.md)
-- [Roteiro de verificação](docs/VERIFICACAO.md)
-- [Exemplos de requisições HTTP](requisicoes.http)
-
+- [Rotas e regras](docs/API.md)
+- [Requisições de exemplo](requisicoes.http)
 
 ### Leonardo Portaluppi Ferreira - 2034186
 
